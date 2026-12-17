@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050711">
+  <meta name="description" content="Неофициальная фан-аркада Star Wars: сражайся на световых мечах, летай на истребителях и завоюй галактику.">
+  <title>GALACTIC ARCADE — Играй за галактику</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Galactic Arcade — на главную">
+      <span class="brand-symbol" aria-hidden="true">✦</span>
+      <span class="brand-name">STAR WARS<small>GALACTIC <b>ARCADE</b></small></span>
+    </a>
+    <nav class="nav" id="mainNav" aria-label="Основная навигация">
+      <a class="active" href="#home">Главная</a>
+      <a href="#battle">Мини-игры</a>
+      <a href="#arsenal">Герои</a>
+      <a href="#frontlines">Галактика</a>
+    </nav>
+    <a class="ea-link" href="https://www.ea.com/games/starwars/battlefront/star-wars-battlefront-2" target="_blank" rel="noopener noreferrer">Официальный сайт <span>↗</span></a>
+    <button class="menu-button" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav"><i></i><i></i></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-shade"></div>
+      <div class="hero-topline"><span class="status-dot"></span> ГАЛАКТИЧЕСКАЯ ИГРОВАЯ АРКАДА <span class="topline-rule"></span> ВЫБИРАЙ СВОЙ ПУТЬ</div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> ОДНА ГАЛАКТИКА — МНОГО ИГР</p>
+        <h1>ТВОЯ СИЛА.<br><span>ТВОЯ ГАЛАКТИКА.</span></h1>
+        <p class="hero-description">Скрести световые мечи, поднимись в звёздный бой и измени судьбу целых планет.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#battle">Играть сейчас <span>→</span></a>
+          <a class="button button-outline" href="#frontlines">Завоевать галактику</a>
+        </div>
+      </div>
+      <div class="hero-meta"><span>04</span><i></i><span>ИГРЫ</span><span class="meta-label">ТВОЁ ПРИКЛЮЧЕНИЕ НАЧИНАЕТСЯ</span></div>
+      <div class="hero-scroll"><span>ПРОКРУТИ, ЧТОБЫ УЗНАТЬ</span><i></i></div>
+      <div class="hero-caption"><span class="caption-mark"></span> НЕОФИЦИАЛЬНЫЙ ФАН-ПРОЕКТ</div>
+    </section>
+
+    <section class="battle-section section-pad" id="battle">
+      <div class="section-kicker"><span>01</span> ИГРОВАЯ ЗОНА <i></i> 4 РЕЖИМА · БЕСКОНЕЧНЫЕ ПРИКЛЮЧЕНИЯ</div>
+      <div class="section-heading">
+        <div><p class="eyebrow">ВЫБЕРИ ИГРУ И ВСТУПАЙ В БОЙ</p><h2>ТВОЯ ГАЛАКТИКА.<br><span>ТВОИ ПРАВИЛА.</span></h2></div>
+        <p class="section-intro">Стань джедаем или ситхом, пилотируй истребитель либо веди свою фракцию к господству.</p>
+      </div>
+      <div class="mode-grid" role="group" aria-label="Выбор мини-игры">
+        <button class="mode-card selected" type="button" data-mode="duel" aria-pressed="true">
+          <span class="mode-icon saber-icon" aria-hidden="true">╱</span><span class="mode-number">01 / ПОЕДИНОК</span>
+          <strong>ПУТЬ СИЛЫ</strong><small>ДЖЕДАЙ ПРОТИВ СИТХА</small>
+        </button>
+        <button class="mode-card" type="button" data-mode="starfighter" aria-pressed="false">
+          <span class="mode-icon ship-icon" aria-hidden="true">✦</span><span class="mode-number">02 / КОСМОС</span>
+          <strong>ЗВЁЗДНЫЕ ИСТРЕБИТЕЛИ</strong><small>ПИЛОТИРУЙ И ПОРАЖАЙ ЦЕЛИ</small>
+        </button>
+        <button class="mode-card" type="button" data-mode="blaster" aria-pressed="false">
+          <span class="mode-icon blaster-icon" aria-hidden="true">⌖</span><span class="mode-number">03 / ТРЕНИРОВКА</span>
+          <strong>БЛАСТЕРНЫЙ ПОЛИГОН</strong><small>ПРОВЕРЬ СВОЮ МЕТКОСТЬ</small>
+        </button>
+        <button class="mode-card" type="button" data-mode="conquest" aria-pressed="false">
+          <span class="mode-icon galaxy-icon" aria-hidden="true">◎</span><span class="mode-number">04 / СТРАТЕГИЯ</span>
+          <strong>ЗАХВАТ ГАЛАКТИКИ</strong><small>ВЫБИРАЙ ЦЕЛЬ · ОТПРАВЛЯЙ ФЛОТ · ЗАХВАТЫВАЙ</small>
+        </button>
+      </div>
+      <div class="game-frame">
+        <div class="game-topbar">
+          <span class="game-live"><i></i> <span id="modeStatus">ДУЭЛЬ ГОТОВА</span></span>
+          <div class="game-location"><span id="mapName">ДЖАККУ</span><span class="location-separator">/</span><span>СЕКТОР 7-G</span></div>
+          <span class="game-controls-hint" id="controlHint">КЛИК — УДАР · E — БЛОК · SPACE — АТАКА</span>
+        </div>
+        <div class="game-viewport">
+          <canvas id="gameCanvas" aria-label="Интерактивная мини-игра: нажимай на цели и планеты"></canvas>
+          <div class="crosshair" id="crosshair" aria-hidden="true"><i></i><i></i><b></b></div>
+          <div class="hit-flash" id="hitFlash" aria-hidden="true"></div>
+          <div class="game-overlay">
+            <div class="game-stat"><small id="scoreLabel">СЧЁТ</small><strong id="score">0000</strong></div>
+            <div class="game-stat game-stat-center"><small id="waveLabel">ВОЛНА</small><strong id="wave">01 <span>/ ∞</span></strong></div>
+            <div class="game-stat game-stat-right"><small id="accuracyLabel">ТОЧНОСТЬ</small><strong id="accuracy">—</strong></div>
+          </div>
+          <div class="game-message" id="gameMessage">НАЖМИ «НАЧАТЬ ИГРУ», КОГДА БУДЕШЬ ГОТОВ</div>
+          <div class="conquest-game" id="conquestGame" hidden>
+            <div class="conquest-heading">
+              <div><span class="conquest-eyebrow">ГАЛАКТИЧЕСКАЯ КАМПАНИЯ</span><h3>ЗАХВАТИ ГАЛАКТИКУ</h3></div>
+              <div class="conquest-stats">
+                <span>ХОД <b id="conquestTurn">1</b></span>
+                <span>КРЕДИТЫ <b id="conquestCredits">5</b></span>
+                <span>СИСТЕМЫ <b id="conquestOwned">2/7</b></span>
+                <span>СЕРИЯ <b id="conquestStreak">0</b></span>
+              </div>
+            </div>
+            <div class="conquest-howto">
+              <span><b>АТАКА</b> Нажми на систему с пульсирующей рамкой — сильнейший соседний флот атакует сам.</span>
+              <span><b>ПОДКРЕПЛЕНИЕ</b> Кнопка добавит 2 корабля в твою самую слабую систему.</span>
+            </div>
+            <p class="conquest-message" id="conquestMessage" aria-live="polite">Нажми на подсвеченную систему, чтобы атаковать. Цель: захватить 5 систем и столицу противника.</p>
+            <div class="conquest-board" id="conquestBoard" role="group" aria-label="Системы галактики"></div>
+            <div class="conquest-controls">
+              <button type="button" class="conquest-button" id="conquestRecruit">ПОДКРЕПЛЕНИЕ +2 · 2 КРЕДИТА</button>
+              <button type="button" class="conquest-button conquest-pass" id="conquestPass">ПЕРЕДАТЬ ХОД</button>
+            </div>
+            <p class="conquest-help">Противник отвечает после каждого действия. Захватывай системы, копи кредиты и делай серии: каждые 3 захвата подряд дают бонусные кредиты.</p>
+          </div>
+        </div>
+        <div class="game-actionbar" id="gameActionbar">
+          <div class="game-actions">
+            <button type="button" class="action-button" id="primaryAction">УДАР <kbd>SPACE</kbd></button>
+            <button type="button" class="action-button action-secondary" id="secondaryAction">БЛОК <kbd>E</kbd></button>
+          <button type="button" class="action-button action-secondary" id="fortifyAction" hidden>УКРЕПИТЬ</button>
+        </div>
+        <div class="strategy-resources" id="strategyResources" hidden>
+          <span>КРЕДИТЫ <b id="creditsValue">5</b></span>
+          <span>ФЛОТ <b id="fleetValue">4</b></span>
+          </div>
+          <span class="action-tip" id="actionTip">ПАРИРУЙ КРАСНУЮ ВСПЫШКУ, ЧТОБЫ НАНЕСТИ КОНТРАТАКУ</span>
+        </div>
+        <div class="game-bottombar">
+          <div class="faction-switch" role="group" aria-label="Выбери сторону конфликта">
+            <button type="button" class="faction-button selected" data-faction="rebel" aria-pressed="true"><span class="faction-emblem">✦</span> ВОССТАНИЕ</button>
+            <button type="button" class="faction-button" data-faction="empire" aria-pressed="false"><span class="faction-emblem">◈</span> ИМПЕРИЯ</button>
+          </div>
+          <button class="reset-button" id="resetGame" type="button">НАЧАТЬ ЗАНОВО <span>↻</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="arsenal-section section-pad" id="arsenal">
+      <div class="section-kicker"><span>02</span> ГЕРОИ ГАЛАКТИКИ <i></i> ВЫБЕРИ СВОЮ РОЛЬ</div>
+      <div class="section-heading arsenal-heading">
+        <div><p class="eyebrow">СИЛА — В ТВОИХ РУКАХ</p><h2>ВЫБЕРИ СВОЕГО<br><span>ГЕРОЯ.</span></h2></div>
+        <div class="class-tabs" role="tablist" aria-label="Выбор боевого класса">
+          <button class="class-tab selected" type="button" role="tab" aria-selected="true" data-class="assault">ШТУРМОВИК</button>
+          <button class="class-tab" type="button" role="tab" aria-selected="false" data-class="heavy">ТЯЖЁЛЫЙ</button>
+          <button class="class-tab" type="button" role="tab" aria-selected="false" data-class="officer">ОФИЦЕР</button>
+          <button class="class-tab" type="button" role="tab" aria-selected="false" data-class="specialist">СПЕЦИАЛИСТ</button>
+        </div>
+      </div>
+      <div class="class-panel" id="classPanel" role="tabpanel">
+        <div class="class-art" id="classArt" data-class="assault">
+          <img class="class-photo" src="assets/spacewalk.jpg" alt="NASA: астронавт во время выхода в открытый космос">
+          <div class="class-photo-shade"></div>
+          <div class="class-art-label"><span id="classArtNumber">01</span> <i></i> NASA / ВЫХОД В ОТКРЫТЫЙ КОСМОС</div>
+        </div>
+        <div class="class-details">
+          <div class="class-index"><span id="classIndex">01</span><i></i> КЛАСС ПЕХОТЫ</div>
+          <h3 id="classTitle">ШТУРМОВИК</h3>
+          <p id="classDescription">Первая линия атаки. Быстрый, универсальный боец, который прокладывает путь отряду и не даёт противнику перегруппироваться.</p>
+          <div class="class-weapon"><span>ОСНОВНОЕ ОРУЖИЕ</span><strong id="classWeapon">E-11 · ШТУРМОВАЯ ВИНТОВКА</strong></div>
+          <div class="class-stats">
+            <div class="stat-row"><span>МОБИЛЬНОСТЬ</span><i><b id="mobilityBar" style="--level:88%"></b></i><strong id="mobilityValue">88</strong></div>
+            <div class="stat-row"><span>ОГНЕВАЯ МОЩЬ</span><i><b id="powerBar" style="--level:68%"></b></i><strong id="powerValue">68</strong></div>
+            <div class="stat-row"><span>ПОДДЕРЖКА</span><i><b id="supportBar" style="--level:42%"></b></i><strong id="supportValue">42</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="frontlines-section section-pad" id="frontlines">
+      <div class="section-kicker"><span>03</span> КАРТА ГАЛАКТИКИ <i></i> ТВОЯ КАМПАНИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div>
+      <div class="section-heading">
+        <div><p class="eyebrow">ПОШАГОВАЯ КАМПАНИЯ ЗА ВОССТАНИЕ ИЛИ ИМПЕРИЮ</p><h2>ОТ ПЕСКА<br><span>ДО ЗВЁЗД.</span></h2></div>
+        <p class="section-intro">Нажми на подсвеченную систему — флот атакует автоматически. Подкрепляй передовую за кредиты. Захвати пять систем, включая столицу противника.</p>
+      </div>
+      <div class="map-grid">
+        <button class="map-card selected" type="button" data-map="ДЖАККУ" style="--map-color:#ae6d43">
+          <span class="map-number">01 / ПОВЕРХНОСТЬ</span><span class="map-card-info"><small>ВНЕШНЕЕ КОЛЬЦО</small><strong>ДЖАККУ</strong><i>ПЕСЧАНЫЙ МИР · 4 ПБЯ</i></span><span class="map-arrow">↗</span>
+        </button>
+        <button class="map-card" type="button" data-map="ЭНДОР" style="--map-color:#769b68">
+          <span class="map-number">02 / ЛЕСНОЙ СПУТНИК</span><span class="map-card-info"><small>СИСТЕМА ЭНДОРА</small><strong>ЭНДОР</strong><i>ЛЕСНОЙ МИР · 4 ПБЯ</i></span><span class="map-arrow">↗</span>
+        </button>
+        <button class="map-card" type="button" data-map="ХОТ" style="--map-color:#8baaba">
+          <span class="map-number">03 / ЛЕДЯНАЯ РАВНИНА</span><span class="map-card-info"><small>СИСТЕМА ХОТА</small><strong>ХОТ</strong><i>ЛЕДЯНОЙ МИР · 3 ПБЯ</i></span><span class="map-arrow">↗</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-symbol">✦</span><span class="brand-name">STAR WARS<small>GALACTIC <b>ARCADE</b></small></span></a>
+    <p>НЕОФИЦИАЛЬНЫЙ ФАН-ПРОЕКТ. STAR WARS И СВЯЗАННЫЕ С НИМ ОБРАЗЫ ПРИНАДЛЕЖАТ ИХ ПРАВООБЛАДАТЕЛЯМ. ФОНОВЫЕ ФОТО: NASA.</p>
+    <a class="back-top" href="#home">НАВЕРХ ↑</a>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
